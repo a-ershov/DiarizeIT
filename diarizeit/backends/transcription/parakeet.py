@@ -70,7 +70,9 @@ class ParakeetTranscriber:
         """
         try:
             model = self._load_model()
-            result = model.transcribe(str(audio_path))
+            # Use chunked processing for long audio files to avoid GPU memory issues
+            # Process in 60-second chunks with 15-second overlap
+            result = model.transcribe(str(audio_path), chunk_duration=60.0, overlap_duration=15.0)
 
             # Convert Parakeet result to TranscriptionResult
             segments: list[dict[str, str | float]] = []
