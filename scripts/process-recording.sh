@@ -8,7 +8,7 @@
 # Configuration
 DIARIZE_IT="/Users/vell/work/projects/DiarizeIT/.venv/bin/diarize-it"
 OUTPUT_BASE="${2:-/Users/vell/meetings}"
-OUTPUT_FORMAT="json"
+OUTPUT_FORMAT="md"
 
 # HuggingFace token
 export HF_TOKEN="${HF_TOKEN:-}"
