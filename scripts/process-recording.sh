@@ -2,7 +2,7 @@
 # Audio Hijack post-recording script for DiarizeIT
 # Usage: process-recording.sh <audio_file> [output_dir]
 #
-# Output structure: output_dir/YYYYMM/DD/filename.json
+# Output structure: output_dir/YYYY/MM/DD/filename.md
 # Runs in background to not block Audio Hijack
 
 # Configuration
@@ -28,9 +28,10 @@ fi
     LOG_FILE="$OUTPUT_BASE/diarize-it.log"
 
     # Create date-based directory structure
-    YEAR_MONTH=$(date +%Y%m)
+    YEAR=$(date +%Y)
+    MONTH=$(date +%m)
     DAY=$(date +%d)
-    OUTPUT_DIR="$OUTPUT_BASE/$YEAR_MONTH/$DAY"
+    OUTPUT_DIR="$OUTPUT_BASE/$YEAR/$MONTH/$DAY"
     mkdir -p "$OUTPUT_DIR"
 
     # Generate output filename
